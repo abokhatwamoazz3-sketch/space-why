@@ -47,7 +47,7 @@ function Get-SwDrive {
 
 function Test-SwHasBattery { return [bool]$script:Fake.HasBattery }
 function Get-SwMemoryBytes { return $script:Fake.Memory }
-function Get-SwFolderTime { param([string]$Path) return $script:Fake.WindowsOldCreated }
+function Get-SwFolderTime { param([string]$Path); return $script:Fake.WindowsOldCreated }
 
 function Get-SwRegValue {
     param([string]$Path, [string]$Name)
@@ -68,8 +68,8 @@ function Invoke-SwPowercfg {
     }
 }
 
-function Get-SwRecycleBinSize { param([string]$Drive) return $script:Fake.RecycleBin }
-function Clear-SwRecycleBin { param([string]$Drive) [void]$script:Fake.Calls.Add('empty recycle bin'); $script:Fake.RecycleBin = 0 }
+function Get-SwRecycleBinSize { param([string]$Drive); return $script:Fake.RecycleBin }
+function Clear-SwRecycleBin { param([string]$Drive); [void]$script:Fake.Calls.Add('empty recycle bin'); $script:Fake.RecycleBin = 0 }
 function Clear-SwDeliveryOptimization {
     [void]$script:Fake.Calls.Add('clear delivery optimization')
     [void](Remove-SwFolderContents -Path (Join-Path (Get-SwPaths).Windows 'ServiceProfiles/NetworkService/AppData/Local/Microsoft/Windows/DeliveryOptimization/Cache'))
@@ -79,13 +79,13 @@ function Invoke-SwRemovePreviousWindows {
     [void]$script:Fake.Calls.Add('cleanmgr previous installations')
     [IO.Directory]::Delete((Join-Path (Get-SwPaths).SystemDrive 'Windows.old'), $true)
 }
-function Get-SwShadowStorage { param([string]$Drive) return $script:Fake.Shadow }
+function Get-SwShadowStorage { param([string]$Drive); return $script:Fake.Shadow }
 function Set-SwShadowStorageMax {
     param([string]$Drive, [int64]$Bytes)
     [void]$script:Fake.Calls.Add("shadow max $Bytes")
     $s = $script:Fake.Shadow
     $script:Fake.Shadow = [pscustomobject]@{ Used = [math]::Min($s.Used, $Bytes); Max = $Bytes; Allocated = $s.Allocated }
 }
-function Stop-SwService { param([string]$Name) [void]$script:Fake.Calls.Add("stop $Name") }
-function Start-SwService { param([string]$Name) [void]$script:Fake.Calls.Add("start $Name") }
+function Stop-SwService { param([string]$Name); [void]$script:Fake.Calls.Add("stop $Name") }
+function Start-SwService { param([string]$Name); [void]$script:Fake.Calls.Add("start $Name") }
 function Get-SwRunningProcesses { return @($script:Fake.Running) }

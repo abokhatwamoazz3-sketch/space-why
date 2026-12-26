@@ -1,7 +1,7 @@
 # Ui.ps1
 # Everything that prints or asks. Kept apart from Core so the engine can be tested.
 
-function Write-SwLine { param([string]$Text = '', [string]$Color = 'Gray') Write-Host $Text -ForegroundColor $Color }
+function Write-SwLine { param([string]$Text = '', [string]$Color = 'Gray'); Write-Host $Text -ForegroundColor $Color }
 
 function Write-SwWrapped {
     param([string]$Text, [string]$Indent = '      ', [string]$Color = 'Gray', [int]$Width = 92)

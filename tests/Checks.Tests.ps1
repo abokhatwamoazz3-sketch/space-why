@@ -5,7 +5,7 @@ function Use-SwTree {
     $script:CurrentTree = New-SwTree -Name $Name
     return (Get-SwFacts)
 }
-function Get-SwTestResult { param($Facts, [string]$Id) return @(Invoke-SwChecks -Facts $Facts -Only @($Id))[0].Result }
+function Get-SwTestResult { param($Facts, [string]$Id); return @(Invoke-SwChecks -Facts $Facts -Only @($Id))[0].Result }
 function Get-SwFreeNow { return (Get-SwDrive -Drive 'C:').Free }
 
 It 'every check is complete and has a unique id' {

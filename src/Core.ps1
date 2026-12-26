@@ -26,7 +26,7 @@ function Register-SwCheck {
 }
 
 function Get-SwChecks { return @($script:SwChecks.Values) }
-function Get-SwCheck { param([string]$Id) return $script:SwChecks[$Id] }
+function Get-SwCheck { param([string]$Id); return $script:SwChecks[$Id] }
 
 function Get-SwCheckFiles {
     param([Parameter(Mandatory)][string]$Folder)

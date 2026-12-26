@@ -42,7 +42,7 @@ function Get-SwFileInfo {
     } catch { return $null }
 }
 
-function Test-SwFolder { param([Parameter(Mandatory)][string]$Path) return [IO.Directory]::Exists($Path) }
+function Test-SwFolder { param([Parameter(Mandatory)][string]$Path); return [IO.Directory]::Exists($Path) }
 
 function Get-SwFolderTime {
     param([Parameter(Mandatory)][string]$Path)
@@ -172,8 +172,8 @@ function Get-SwRunningProcesses {
     return @(Get-Process -ErrorAction SilentlyContinue | ForEach-Object { $_.ProcessName.ToLower() } | Select-Object -Unique)
 }
 
-function Stop-SwService { param([Parameter(Mandatory)][string]$Name) Stop-Service -Name $Name -Force -ErrorAction SilentlyContinue }
-function Start-SwService { param([Parameter(Mandatory)][string]$Name) Start-Service -Name $Name -ErrorAction SilentlyContinue }
+function Stop-SwService { param([Parameter(Mandatory)][string]$Name); Stop-Service -Name $Name -Force -ErrorAction SilentlyContinue }
+function Start-SwService { param([Parameter(Mandatory)][string]$Name); Start-Service -Name $Name -ErrorAction SilentlyContinue }
 
 # ---------- Hibernation ----------
 
@@ -201,7 +201,7 @@ function Get-SwRecycleBinSize {
     return (Measure-SwFolder -Path (Join-Path ($Drive.TrimEnd('\') + '\') '$Recycle.Bin')).Size
 }
 
-function Clear-SwRecycleBin { param([Parameter(Mandatory)][string]$Drive) Clear-RecycleBin -DriveLetter $Drive.TrimEnd(':\') -Force -ErrorAction SilentlyContinue }
+function Clear-SwRecycleBin { param([Parameter(Mandatory)][string]$Drive); Clear-RecycleBin -DriveLetter $Drive.TrimEnd(':\') -Force -ErrorAction SilentlyContinue }
 
 function Clear-SwDeliveryOptimization {
     if (Get-Command Delete-DeliveryOptimizationCache -ErrorAction SilentlyContinue) { Delete-DeliveryOptimizationCache -Force -ErrorAction SilentlyContinue }

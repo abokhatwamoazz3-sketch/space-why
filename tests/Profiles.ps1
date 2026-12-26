@@ -8,6 +8,11 @@ function New-SwFile {
     $dir = Split-Path -Parent $Path
     if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
     $fs = [IO.File]::Create($Path)
+    $fs.Close()
+    # NTFS does not make files sparse by itself, so a 20 GB test file would
+    # really take 20 GB. Mark it sparse first (Linux file systems already are).
+    if ([IO.Path]::DirectorySeparatorChar -eq '\') { & fsutil.exe sparse setflag $Path | Out-Null }
+    $fs = [IO.File]::Open($Path, 'Open', 'Write')
     try { $fs.SetLength($Size) } finally { $fs.Close() }
     if ($AgeDays -gt 0) { [IO.File]::SetLastWriteTime($Path, (Get-Date).AddDays(-$AgeDays)) }
 }
@@ -59,4 +64,4 @@ function New-SwTree {
     return $root
 }
 
-function Remove-SwTree { param([string]$Root) if ($Root -and (Test-Path -LiteralPath $Root)) { Remove-Item -LiteralPath $Root -Recurse -Force } }
+function Remove-SwTree { param([string]$Root); if ($Root -and (Test-Path -LiteralPath $Root)) { Remove-Item -LiteralPath $Root -Recurse -Force } }
